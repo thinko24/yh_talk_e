@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#12343b">
+<title>우킹과 영어 수다</title>
+<style>
+:root{--ink:#12343b;--sub:#53706f;--bg:#eef3ef;--card:#fff;--line:#cfdcd6;--eng:#0f766e;--sci:#b4501e;--me:#dcebe5;--ac:var(--eng);--uk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cellipse cx='100' cy='108' rx='58' ry='58' fill='%23f6cfa8'/%3E%3Cpath d='M40 100c-4-50 30-72 62-70 34 0 62 24 58 70-10-8-14-22-18-30-18 10-52 14-76 4-6 10-14 20-26 26z' fill='%232a2320'/%3E%3Cpath d='M62 34l14 14 24-22 24 22 14-14 2 28H60z' fill='%23ffd23f' stroke='%23b88700' stroke-width='3'/%3E%3Ccircle cx='78' cy='110' r='7' fill='%2317324d'/%3E%3Ccircle cx='122' cy='110' r='7' fill='%2317324d'/%3E%3Cpath d='M82 132q18 18 36 0' fill='none' stroke='%239c3b34' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E")}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;height:100dvh;background:var(--bg);color:var(--ink);font:18px/1.55 "Noto Sans KR","Samsung One",system-ui,sans-serif;word-break:keep-all}
+body.sci{--ac:var(--sci)}
+button,input,select{font:inherit;color:inherit}
+button{min-height:48px;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:8px 18px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #e6a817;outline-offset:2px}
+.main{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:700}
+button:disabled{opacity:.45;cursor:default}
+#home{max-width:980px;margin:auto;padding:28px 24px 48px}
+h1{font-size:32px;margin:0 0 2px;letter-spacing:-.02em}h2{font-size:19px;margin:26px 0 10px}
+p{margin:0}.sub{color:var(--sub);font-size:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.tabs button{flex:1 1 240px;text-align:left;padding:16px 20px}.tabs b{display:block;font-size:21px}
+[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff}[aria-pressed=true] .sub{color:#fff}
+.lv button{flex:1 1 200px;text-align:left}.lv b{display:block}
+label.ck{display:flex;gap:12px;align-items:flex-start;padding:8px 0}label.ck input{width:26px;height:26px;flex:none;margin-top:1px;accent-color:var(--ac)}
+#go{font-size:21px;padding:14px 40px;margin-top:16px}
+.err{color:#a3221b;font-weight:600;margin-top:12px}
+select{min-height:52px;border:1.5px solid var(--line);border-radius:12px;padding:6px 14px;background:#fff}
+#set input,.tx{width:100%;max-width:520px;min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:8px 14px;background:#fff}
+#talk{height:100dvh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:14px;padding:10px 20px;background:var(--ink);color:#fff}
+header b{flex:1;font-size:19px}header span{font-variant-numeric:tabular-nums}
+#log{flex:1;overflow:auto;padding:20px max(20px,calc(50% - 540px))}
+.b{position:relative;max-width:80%;width:fit-content;padding:16px 24px;border-radius:6px 24px 24px 24px;background:#fff;border:2px solid var(--line);margin:0 0 18px 84px;font-size:31px;line-height:1.35;font-weight:600}
+.b:not(.me)::before{content:"";position:absolute;left:-84px;top:-4px;width:66px;height:66px;border-radius:50%;background:#dceaf3 var(--uk) center/92% no-repeat}
+.b.me{margin-left:auto;background:var(--me);border-color:#a9cdbf;border-radius:24px 6px 24px 24px}.b.sys{margin:0 auto 18px;font-size:20px}.b.sys::before{display:none}
+.b:has(~ .b ~ .b){opacity:.62}
+.b .ko{display:block;color:#3d5a5a;font-size:21px;font-weight:400;margin-top:6px}.b .tr{min-height:44px;padding:4px 14px;font-size:17px;font-weight:400;margin-top:8px;display:block}
+.b .try{color:#1557b0}.b mark{background:#ffe98a;color:#174a2c;border-radius:6px;padding:0 6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.b.veil .t{filter:blur(9px);user-select:none}
+#log.speak .b:not(.me):last-child{border-color:#e6a817;box-shadow:0 0 0 4px #ffe9a8}
+footer{display:flex;align-items:center;gap:14px;padding:12px 20px;background:var(--card);border-top:1px solid var(--line)}
+#st{flex:1;display:flex;align-items:center;gap:12px;font-weight:700;font-size:24px}
+#dot{width:20px;height:20px;border-radius:50%;background:var(--line);flex:none}
+.listen #dot{background:var(--ac);animation:p 1.4s infinite}.speak #dot{background:#e6a817}
+@keyframes p{50%{box-shadow:0 0 0 10px color-mix(in srgb,var(--ac) 22%,transparent)}}
+@media(prefers-reduced-motion:reduce){#dot{animation:none!important}}
+dialog{border:0;border-radius:18px;max-width:640px;width:calc(100% - 32px);padding:26px;color:var(--ink);max-height:86dvh;overflow:auto}
+dialog::backdrop{background:#12343bb0}pre{white-space:pre-wrap;font:inherit;font-size:16px}
+@media(max-width:860px){footer{flex-wrap:wrap}#st{flex-basis:100%}.b{max-width:calc(100% - 70px);margin-left:64px;font-size:26px}.b:not(.me)::before{left:-64px;width:52px;height:52px}}
+</style></head><body>
+<main id="home">
+ <h1>우킹과 영어 수다</h1><p class="sub">아무 말이나 편하게 하세요. 한국어로 말해도 우킹이 알아들어요.</p>
+ <h2 id="mh">무엇을 할까요?</h2>
+ <div class="row tabs" id="modes"><button data-m="english"><b>영어회화</b><span class="sub">친구처럼 아무 얘기나 하기</span></button><button data-m="science"><b>과학실험</b><span class="sub">할 때마다 새로운 실험이 나와요</span></button></div>
+ <h2 id="ih"></h2><div class="row" id="items"></div>
+ <p style="margin-top:12px"><label for="own" id="ownl"></label></p><input class="tx" id="own" maxlength="60" autocomplete="off">
+ <div id="lvw"><h2>단계</h2><div class="row lv" id="lv"><button data-l="1"><b>1. 한국어 섞어서</b><span class="sub">한국어 해석이 함께 나와요</span></button><button data-l="2"><b>2. 쉬운 영어로</b><span class="sub">영어 자막만 나와요</span></button><button data-l="3"><b>3. 영어로만</b><span class="sub">자막은 눌러야 보여요</span></button></div></div>
+ <h2>시작하기 전에</h2>
+ <div class="row" style="align-items:center"><span>태어난 때</span><select id="by" aria-label="태어난 해"></select><select id="bm" aria-label="태어난 달"></select><span class="sub">만 14세부터 쓸 수 있어요. 저장하거나 보내지 않아요.</span></div>
+ <label class="ck" id="pw" hidden><input type="checkbox" id="par"><span>보호자에게 이 앱을 써도 된다는 동의를 받았어요.</span></label>
+ <p class="sub">상대는 사람이 아니라 AI이고, 틀린 말을 할 수 있어요. 목소리와 대화는 OpenAI로 전송되고, 대화 글은 선생님이 볼 수 있게 이 태블릿에 저장돼요. 이름, 학교, 전화번호는 말하지 마세요.</p>
+ <button class="main" id="go">대화 시작</button> <p class="err" id="err" role="alert"></p>
+ <details id="set"><summary class="sub">선생님 설정</summary>
+  <p style="margin:10px 0 6px"><label for="url">서버 주소 (/exec로 끝나는 주소)</label></p><input id="url" type="url" autocomplete="off">
+  <p style="margin:12px 0 6px"><label for="code">접속 코드</label></p><input id="code" type="password" autocomplete="off">
+  <p style="margin:12px 0 6px"><label for="likes">좋아하는 것 (이름은 쓰지 마세요)</label></p><input id="likes" maxlength="100" autocomplete="off" placeholder="예: 마인크래프트, 축구, 떡볶이">
+  <p style="margin-top:12px" class="row"><button id="rec">대화 기록 보기</button><button id="del">기록 모두 지우기</button></p></details>
+</main>
+<section id="talk" hidden>
+ <header><b id="ttl"></b><span id="cost"></span><span id="tm">00:00</span></header>
+ <div id="log" aria-live="polite"></div>
+ <footer><div id="st"><i id="dot"></i><span id="stt"></span></div><button id="next">다른 실험</button><button id="slow">천천히 다시</button><button id="hint">뜻이 뭐예요?</button><button id="mute">잠깐 멈추기</button><button class="main" id="end">끝내기</button></footer>
+</section>
+<audio id="au" autoplay></audio>
+<dialog id="dlg"><h2 style="margin-top:0" id="dh"></h2><pre id="dp"></pre><p class="row"><button id="dc" hidden>복사하기</button><button class="main" id="dx">닫기</button></p></dialog>
+<script>
+/* 서버 주소는 앱의 [선생님 설정]에 넣습니다. 이 파일은 고치지 않아도 됩니다. */
+const USE_SCIENCE = false;  // 과학실험을 다시 켜려면 true
+const MAX_MIN = 15;        // 한 번에 대화할 수 있는 시간(분)
+const IDLE_SEC = 90;       // 이만큼 말이 없으면 자동 종료(초)
+/* 음성 모델 요금(100만 토큰당 달러, 2026-12 gpt-realtime-2.1-mini). 모델을 바꾸면 함께 고치세요. */
+const PRICE = {ti:.6, tc:.06, to:2.4, ai:10, ac:.3, ao:20};
+/* ================================================= */
+const TOPICS=['학교에서 있었던 일','게임','먹고 싶은 것','동물','음악','운동','상상 놀이'];
+const FIELDS=['물에 뜨기','전기','빛과 그림자','소리','정전기','공기','얼음과 온도','색 섞기','자석','착시'];
+const CRISIS=/죽고\s*싶|죽어\s*버리|자살|자해|살기\s*싫|사라지고\s*싶|kill myself|suicide|hurt myself/i;
+const $=i=>document.getElementById(i);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('talk_'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('talk_'+k,JSON.stringify(v))}catch{}}};
+const opt=(v,t)=>new Option(t,v),Y=new Date().getFullYear();
+$('by').append(opt('','해'),...Array.from({length:80},(_,i)=>opt(Y-i,Y-i+'년')));$('bm').append(opt('','달'),...Array.from({length:12},(_,i)=>opt(i+1,i+1+'월')));
+function age(){const y=+$('by').value,m=+$('bm').value;if(!y||!m)return null;const d=new Date();return d.getFullYear()-y-(d.getMonth()+1>m?0:1)} // 생일 달이 지나야 한 살로 셉니다
+$('by').onchange=$('bm').onchange=()=>{const a=age();$('pw').hidden=a===null||a<14||a>=18;$('par').checked=false;$('err').textContent=''};
+function ageReset(){$('by').value=$('bm').value='';$('par').checked=false;$('pw').hidden=true}
+let mode='english',item='',level=store.get('level',1),S=null;
+const server=()=>$('url').value.trim();$('url').value=store.get('url','');$('url').onchange=()=>store.set('url',server());
+$('code').value=store.get('code','');$('code').onchange=()=>store.set('code',$('code').value.trim());
+$('likes').value=store.get('likes','');$('likes').onchange=()=>store.set('likes',$('likes').value.trim());
+$('own').oninput=()=>{item=$('own').value.trim();chips()};
+if(!store.get('device'))store.set('device',Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16)).join(''));
+
+function draw(){
+  document.body.classList.toggle('sci',mode==='science');
+  document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));
+  document.querySelectorAll('#lv button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===level));
+  const sc=mode==='science';$('lvw').hidden=sc;$('ih').textContent=sc?'어떤 실험이 궁금해요?':'무슨 얘기 할까요?';
+  $('ownl').textContent=sc?'궁금한 것을 직접 써도 돼요':'하고 싶은 얘기를 직접 써도 돼요';$('own').placeholder=sc?'예: 레몬으로 불을 켤 수 있을까?':'예: 어제 마인크래프트에서 있었던 일';
+  chips();
+}
+function chips(){const L=[['','아무거나'],...(mode==='science'?FIELDS:TOPICS).map(v=>[v,v])];
+  $('items').replaceChildren(...L.map(([k,v])=>{const b=document.createElement('button');b.textContent=v;b.setAttribute('aria-pressed',k===item);b.onclick=()=>{item=k;$('own').value='';chips()};return b}))}
+document.querySelectorAll('#modes button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;item='';$('own').value='';draw()});
+document.querySelectorAll('#lv button').forEach(b=>b.onclick=()=>{level=+b.dataset.l;store.set('level',level);draw()});
+$('mh').hidden=$('modes').hidden=!USE_SCIENCE;
+draw();
+
+async function api(o){ // text/plain으로 보내야 Apps Script에서 사전 요청(CORS) 문제가 없습니다
+  const r=await fetch(server(),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({code:$('code').value.trim(),...o})});
+  const j=await r.json();if(j.error)throw new Error(j.error);return j;
+}
+function state(c,t){$('st').className=$('log').className=c;$('stt').textContent=t}
+function paint(el,t){ // "이렇게 말해 볼래?"는 파랑, 따옴표 속 영어 문장은 노랑
+  el.replaceChildren(...t.split(/(이렇게 말해 볼래\s*\??|영어로 따라 해 볼까\s*\??|["“][^"”]*[A-Za-z][^"”]*["”])/).filter(Boolean).map(p=>{const q=/^["“].*["”]$/.test(p),k=/^(이렇게|영어로)/.test(p);if(!q&&!k)return document.createTextNode(p);const e=document.createElement(q?'mark':'span');if(k)e.className='try';e.textContent=p;return e}))}
+function bubble(me,text){const d=document.createElement('div');d.className='b'+(me?' me':'');const t=document.createElement('span');t.className='t';paint(t,text);d.append(t);$('log').append(d);bottom();return d}
+function bottom(){$('log').scrollTop=$('log').scrollHeight}
+function dialog(h,p,copy){$('dh').textContent=h;$('dp').textContent=p;$('dc').hidden=!copy;$('dlg').open||$('dlg').showModal()}
+$('dx').onclick=()=>$('dlg').close();$('dc').onclick=async()=>{try{await navigator.clipboard.writeText($('dp').textContent);$('dc').textContent='복사했어요'}catch{$('dc').textContent='길게 눌러 복사해 주세요'}};
+
+$('go').onclick=async()=>{
+  $('err').textContent='';
+  if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(server())){$('set').open=true;return $('err').textContent='선생님 설정에 /exec로 끝나는 서버 주소를 넣어 주세요.'}
+  const a=age();if(a===null)return $('err').textContent='태어난 해와 달을 골라 주세요.';
+  if(a<14)return $('err').textContent='이 앱은 만 14세부터 쓸 수 있어요.';
+  if(a<18&&!$('par').checked)return $('err').textContent='보호자 동의를 확인하고 체크해 주세요.';
+  if(!$('code').value.trim()){$('set').open=true;return $('err').textContent='선생님 설정에서 접속 코드를 넣어 주세요.'}
+  $('go').disabled=true;$('go').textContent=mode==='science'?'새 실험을 떠올리는 중…':'연결하는 중…';
+  const s={lines:[],items:{},usd:0,t0:0,last:Date.now(),mode,item,level,paused:false,speaking:false,over:false};
+  try{
+    if(!navigator.mediaDevices)throw new Error('https 주소로 열어야 마이크를 쓸 수 있어요.');
+    s.mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+    s.track=s.mic.getAudioTracks()[0];s.track.enabled=false;
+    const {key,title}=await api({action:'start',mode,item,level,likes:store.get('likes',''),recent:store.get('exp',[]),ageOk:true,device:store.get('device')});
+    if(title)used(title);
+    const pc=s.pc=new RTCPeerConnection();
+    pc.ontrack=e=>{$('au').srcObject=e.streams[0]};
+    pc.onconnectionstatechange=()=>{if(['failed','closed'].includes(pc.connectionState)&&!s.over)finish('연결이 끊겼어요. 인터넷을 확인하고 다시 시작해 주세요.')};
+    pc.addTrack(s.track,s.mic);
+    const dc=s.dc=pc.createDataChannel('oai-events');
+    dc.onmessage=e=>onEvent(s,JSON.parse(e.data));
+    dc.onopen=()=>{s.t0=s.last=Date.now();dc.send(JSON.stringify({type:'response.create'}))};
+    await pc.setLocalDescription(await pc.createOffer());
+    const r=await fetch('https://api.openai.com/v1/realtime/calls',{method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/sdp'},body:pc.localDescription.sdp});
+    if(!r.ok)throw new Error('AI에 연결하지 못했어요. ('+r.status+')');
+    await pc.setRemoteDescription({type:'answer',sdp:await r.text()});
+    S=s;$('log').replaceChildren();$('cost').textContent='';$('tm').textContent='00:00';$('mute').textContent='잠깐 멈추기';
+    $('ttl').textContent=title||item||'우킹과 수다';$('next').hidden=mode!=='science';$('home').hidden=true;$('talk').hidden=false;state('','곧 시작해요');
+    try{s.lock=await navigator.wakeLock.request('screen')}catch{}
+    s.timer=setInterval(tick,1000);
+  }catch(e){
+    close(s);
+    $('err').textContent=e.name==='NotAllowedError'?'마이크를 허용해야 대화할 수 있어요. 주소창 왼쪽 아이콘에서 마이크를 켜 주세요.':e.name==='NotFoundError'?'마이크를 찾지 못했어요.':e.name==='TypeError'||e.name==='SyntaxError'?'서버에 연결하지 못했어요. 인터넷과 서버 주소를 확인해 주세요.':e.message;
+  }
+  $('go').disabled=false;$('go').textContent='대화 시작';
+};
+function send(o){const d=(S||{}).dc;if(d&&d.readyState==='open')d.send(JSON.stringify(o))}
+function mic(s,on){if(s.track)s.track.enabled=on&&!s.paused&&!s.over}
+
+function onEvent(s,e){
+  if(s.over)return;
+  const y=e.type;
+  if(y==='session.created'){s.last=Date.now()}
+  else if(y==='response.created'){s.busy=true;mic(s,false);if(!s.paused)state('','우킹이 생각하고 있어요')}
+  else if(y==='output_audio_buffer.started'){s.speaking=true;mic(s,false);state('speak','우킹이 말하고 있어요')}
+  else if(y==='output_audio_buffer.stopped'||y==='output_audio_buffer.cleared'){s.speaking=false;turn(s)}
+  else if(y==='input_audio_buffer.speech_started'){s.last=Date.now();state('listen','듣고 있어요')}
+  else if(y==='conversation.item.added'||y==='conversation.item.created'){ // 말풍선 순서를 말한 순서대로 잡아 둡니다
+    if(e.item?.role==='user'&&!s.items[e.item.id]&&!(e.item.content||[]).some(c=>c.type==='input_text'))s.items[e.item.id]=line(s,true,'…')}
+  else if(y==='conversation.item.input_audio_transcription.completed'){
+    const l=s.items[e.item_id]||(s.items[e.item_id]=line(s,true,''));const t=(e.transcript||'').trim();
+    if(!t){l.el.remove();l.text='';return}
+    l.text=t;l.el.firstChild.textContent=t;bottom();guard(s,t);if(s.mode==='english'&&s.level<3&&/[가-힣]{2}/.test(t))api({action:'translate',to:'en',text:t}).then(r=>{const k=document.createElement('span');k.className='ko';k.textContent='영어로는: '+r.text;l.ko=r.text;l.el.append(k);bottom()}).catch(()=>{})}
+  else if(y==='conversation.item.input_audio_transcription.failed'){const l=s.items[e.item_id];if(l){l.text='(글로 옮기지 못함)';l.el.firstChild.textContent=l.text}}
+  else if(y==='response.output_audio_transcript.delta'){
+    const l=s.items[e.item_id]||(s.items[e.item_id]=line(s,false,''));l.text+=e.delta;l.el.firstChild.textContent=l.text;bottom()}
+  else if(y==='response.output_audio_transcript.done'){
+    const l=s.items[e.item_id]||(s.items[e.item_id]=line(s,false,''));l.text=e.transcript||l.text;paint(l.el.firstChild,l.text);korean(s,l)}
+  else if(y==='response.done'){
+    s.busy=false;s.last=Date.now();cost(s,e.response?.usage);
+    if(e.response?.status==='failed')bubble(false,'잠깐 문제가 생겼어요. 다시 말해 주세요.');
+    const f=(e.response?.output||[]).find(o=>o.type==='function_call'&&o.name==='next_experiment');
+    if(f){let w='';try{w=JSON.parse(f.arguments).wish||''}catch{}return next(s,w,f.call_id)}
+    setTimeout(()=>{if(!s.speaking&&!s.busy)turn(s)},700)}
+  else if(y==='error')console.warn(e.error);
+}
+function used(t){store.set('exp',[t,...store.get('exp',[])].slice(0,40))}
+async function next(s,wish,call){ // 새 실험을 만들어 대화 중에 바로 갈아 끼웁니다
+  if(s.nexting||s.over)return;s.nexting=true;mic(s,false);state('','새 실험을 떠올리는 중이에요');let ok=false,m='';
+  try{const r=await api({action:'experiment',item:wish,likes:store.get('likes',''),recent:store.get('exp',[])});if(s.over)return;
+    used(r.title);$('ttl').textContent=r.title;s.lines.push({text:'[새 실험: '+r.title+']',sys:true});
+    send({type:'session.update',session:{type:'realtime',instructions:r.instructions}});ok=true}
+  catch(e){m=e.name==='TypeError'?'인터넷 연결을 확인해 주세요.':e.message}
+  if(s.over)return;s.nexting=false;s.last=Date.now();
+  if(call)send({type:'conversation.item.create',item:{type:'function_call_output',call_id:call,output:ok?'New experiment is ready in your instructions. Introduce it now.':'Could not create one: '+m+' Tell the student kindly in Korean.'}});
+  else if(ok)send({type:'conversation.item.create',item:{type:'message',role:'user',content:[{type:'input_text',text:'다른 실험 하자! 새 실험을 소개해 줘.'}]}});
+  if(ok||call)send({type:'response.create'});else{bubble(false,m);turn(s)}
+}
+function line(s,me,t){const l={me,text:t,el:bubble(me,t)};if(!me&&s.level===3&&s.mode==='english'){l.el.classList.add('veil');l.el.onclick=()=>l.el.classList.remove('veil')}s.lines.push(l);return l}
+function turn(s){s.last=Date.now();if(s.nexting||s.paused||s.over||s.busy||s.speaking)return;setTimeout(()=>{if(!s.busy&&!s.speaking&&!s.paused&&!s.over&&!s.nexting){mic(s,true);state('listen','내 차례예요. 말해 보세요')}},300)}
+function korean(s,l){
+  if(!/[a-z]{3}/i.test(l.text))return;
+  const run=async b=>{if(b)b.disabled=true;try{const r=await api({action:'translate',text:l.text});b?.remove();const k=document.createElement('span');k.className='ko';k.textContent=l.ko=r.text;l.el.append(k);bottom()}catch(e){if(b){b.disabled=false;b.textContent='다시 해 보기'}}};
+  if(s.mode==='english'&&s.level===1)return run();
+  const b=document.createElement('button');b.className='tr';b.textContent='해석 보기';b.onclick=ev=>{ev.stopPropagation();run(b)};l.el.append(b);bottom();
+}
+async function guard(s,t){ // 위험 신호 확인: 핵심 낱말은 바로, 나머지는 OpenAI 검사로
+  if(CRISIS.test(t))return help(s);
+  try{const r=await api({action:'check',text:t});if(s.over)return;if(r.crisis)help(s);else if(r.flagged)finish('이 이야기는 여기서 계속하기 어려워요. 다른 주제로 다시 시작해 주세요.')}catch(e){console.warn(e)}
+}
+function help(s){if(s.over)return;s.lines.push({text:'[위험 신호로 대화를 멈춤 — 선생님 확인 필요]',sys:true});
+  finish('지금 많이 힘들다면 혼자 견디지 않아도 돼요.\n\n가까운 어른이나 선생님께 지금 바로 이야기해 주세요.\n자살예방상담전화 109는 24시간 전화할 수 있어요.\n바로 위험한 상황이면 119나 112에 전화하세요.','잠깐 멈출게요')}
+function cost(s,u){if(!u)return;const i=u.input_token_details||{},c=i.cached_tokens_details||{},o=u.output_token_details||{},P=PRICE,n=x=>x||0;
+  s.usd+=((n(i.text_tokens)-n(c.text_tokens))*P.ti+n(c.text_tokens)*P.tc+(n(i.audio_tokens)-n(c.audio_tokens))*P.ai+n(c.audio_tokens)*P.ac+n(o.text_tokens)*P.to+n(o.audio_tokens)*P.ao)/1e6;
+  $('cost').textContent='약 $'+s.usd.toFixed(3)}
+function tick(){const s=S;if(!s||!s.t0)return;const n=Math.floor((Date.now()-s.t0)/1000);
+  $('tm').textContent=String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+  if(n>=MAX_MIN*60)return finish('오늘 연습 시간을 다 채웠어요. 잘했어요!');
+  const idle=(Date.now()-s.last)/1000,lim=s.mode==='science'||s.paused?300:IDLE_SEC; // 실험하는 동안은 더 오래 기다립니다
+  if(!s.busy&&!s.speaking&&!s.nexting&&idle>lim)finish('한동안 말이 없어서 대화를 마쳤어요.')}
+function ask(t){const s=S;if(!s||s.busy||s.speaking||s.paused||s.nexting)return;mic(s,false);s.last=Date.now();
+  send({type:'conversation.item.create',item:{type:'message',role:'user',content:[{type:'input_text',text:t}]}});send({type:'response.create'})}
+$('next').onclick=()=>{const s=S;if(s&&!s.busy&&!s.speaking&&!s.paused)next(s,s.item)};
+$('slow').onclick=()=>ask('천천히 다시 말해 주세요.');$('hint').onclick=()=>ask('방금 한 말이 무슨 뜻이에요? 한국어로 짧게 알려 주세요.');
+$('mute').onclick=()=>{const s=S;if(!s)return;s.paused=!s.paused;s.last=Date.now();$('mute').textContent=s.paused?'이어서 하기':'잠깐 멈추기';$('au').muted=s.paused;mic(s,false);if(s.paused)state('','잠깐 멈췄어요');else if(s.speaking)state('speak','우킹이 말하고 있어요');else turn(s)};
+$('end').onclick=()=>finish('수고했어요! 오늘 배운 문장을 한 번 더 소리 내어 말해 보세요.');
+function close(s){s.over=true;clearInterval(s.timer);s.mic?.getTracks().forEach(t=>t.stop());try{s.dc?.close()}catch{}try{s.pc?.close()}catch{}$('au').srcObject=null;$('au').muted=false;s.lock?.release?.().catch(()=>{})}
+function finish(msg,h='대화를 마쳤어요'){const s=S;if(!s||s.over)return;close(s);S=null;
+  const L=s.lines.filter(l=>l.text&&l.text!=='…').map(l=>l.sys?l.text:(l.me?'나: ':'우킹: ')+l.text+(l.ko?'\n    ('+l.ko+')':''));
+  if(L.length)store.set('rec',[{d:new Date().toLocaleString('ko-KR'),t:$('ttl').textContent,l:L},...store.get('rec',[])].slice(0,20));
+  $('talk').hidden=true;$('home').hidden=false;ageReset();dialog(h,msg)}
+$('rec').onclick=()=>{const r=store.get('rec',[]);$('dc').textContent='복사하기';dialog('대화 기록 (최근 20개)',r.length?r.map(x=>x.d+' · '+x.t+'\n'+x.l.join('\n')).join('\n\n――――――\n\n'):'아직 기록이 없어요.',r.length>0)};
+$('del').onclick=()=>{if($('del').dataset.ok){store.set('rec',[]);delete $('del').dataset.ok;$('del').textContent='지웠어요'}else{$('del').dataset.ok=1;$('del').textContent='한 번 더 누르면 모두 지워져요'}};
+window.addEventListener('pagehide',()=>{if(S)finish('화면을 벗어나서 대화를 마쳤어요.')});
+</script></body></html>
